@@ -1,1 +1,1 @@
-Page moved; please see [[aura_env]].
+Page moved; please see [[aura_env]] and [[Useful variables and functions within WeakAuras]].
