@@ -2,21 +2,21 @@
 
 ![image](https://github.com/user-attachments/assets/4f43c476-8e0c-428a-93ee-035bf9a5a247)
 
-This warning message is shown because an aura use a custom trigger with as event COMBAT_LOG_EVENT_UNFILTERED or CLEU without any filter(s)
-This event has the potential to be **very** spammy and be the reason for a noticeable loss of FPS.
+This warning message is shown when an Aura includes a Custom Trigger with event `COMBAT_LOG_EVENT_UNFILTERED` or `CLEU` *without any "filters".*
+This event has the potential to be **very** spammy and can contribute to noticeable loss of FPS.
 
-We introduced a way to filter this event by subEvent since mid 2021, and will in a future release, disable custom triggers using this event without any filter.
+We introduced a way to filter this event by "subEvent" in 2021. In a future release we will disable Custom Triggers using this event without any filter.
 
-This means **your auras pointed by this warning are still working**, but needs to be fixed as soon as possible.
+This means **your Auras with this warning are still working right now**, but need to be fixed as soon as possible.
 
 
 ## How to fix
 
 ### Find an updated aura
 
-First check if an update for this aura exists on wago.io (check url field in Information tab) or wherever you found it (class discord? twitch? creator website?)
+If you didn't create the Aura yourself then first check if an update for this aura exists on wago.io (check the URL field in Information tab) or wherever you found it (Class Discord, Twitch, creator's website, etc.)
 
-If you don't find an update and don't feel like fixing it yourself, feel free to ask help on WeakAuras Discord, and provide link or an export for the problematic aura.
+If you don't find an update, and confident fixing it yourself, feel free to ask help on WeakAuras Discord, and provide link or an export for the problematic Aura.
 
 ### Fix custom trigger event
 
