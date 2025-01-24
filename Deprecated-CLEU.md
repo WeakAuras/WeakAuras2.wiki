@@ -5,9 +5,9 @@
 This warning message is shown when an Aura includes a Custom Trigger with event `COMBAT_LOG_EVENT_UNFILTERED` or `CLEU` *without any "filters".*
 This event has the potential to be **very** spammy and can contribute to noticeable loss of FPS.
 
-We introduced a way to filter this event by "subEvent" in 2021. In a future release we will disable Custom Triggers using this event without any filter.
+We introduced a way to filter this event by "subEvent" in 2021. We have disable Custom Triggers using this event without any filter.
 
-This means **your Auras with this warning are still working right now**, but need to be fixed as soon as possible.
+This means **your Auras with this warning has stopped working**.
 
 
 ## How to fix
