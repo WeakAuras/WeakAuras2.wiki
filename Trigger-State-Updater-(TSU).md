@@ -74,7 +74,7 @@ can be set by either setting `progressType` to `"static"` or `"timed"`:
   * `total = number`
  
 Other "progress" related fields:
-* `autoHide = boolean`: Set to `true` to make the display automatically hide at the end of the `"timed"` progress. `autoHide` can also be used along with the `"static"` `progressType` by defining a `duration` and `expirationTime` along with the static `value` and `total`. While the static values will be displayed, the timed values will set the Hide time for the clone.  
+* `autoHide = boolean|number`: Set to `true` to make the display automatically hide at the end of the `"timed"` progress. `autoHide` can also be set to an timepoint at which the aura should automatically hide.  
 * `paused = boolean`: Set to `true` (and set a `remaining` value) to pause a "timed" progress. Set to `false` (and recalculate the `expirationTime` value) to resume. 
 * `remaining = number`: Only used with `paused`, gives WA the info needed to show paused progress at the current point. 
   * A quick example of using `paused`: https://wago.io/TSU-paused-example
@@ -220,6 +220,22 @@ Example:
 {
     var1 = "bool",
     var2 = "number",
+}
+```
+### Progress Sources
+Each custom variable declared as "number", "timer" or "elapsedTimer" above will automatically be selectable as a progress source for the aura and its sub elements. Additionally a state field can be set as the total of another field by setting the "max" property, e.g.
+
+```LUA
+{
+  extraValue = {
+    display = "Extra Value",
+    type = "number",
+    total = "extraTotal"
+  },
+  extraTotal = {
+    display = "Extra Total",
+    type = "number"
+  }
 }
 ```
 
