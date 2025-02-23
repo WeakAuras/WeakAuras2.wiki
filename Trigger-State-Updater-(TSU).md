@@ -182,6 +182,38 @@ end
 
 The returned value from a TSU trigger does not affect the Activation state of the trigger, the trigger will be activated as long as any of its states are set to `show = true`. So all the return value does is tell WeakAuras to check the states for updates (`changed = true`). As such, common mistakes are setting updates to the states' info but not returning true to tell WeakAuras to show that updated info, or making changes, returning true, but *not* setting `changed = true` on the states that need updating. 
 
+#### All States Helper methods
+
+The allstates table passed into the trigger contains helper methods to update states:
+* Update(cloneId, newState): Creates or Updates the state with the cloneId to the values contained in newState
+* Remove(cloneId): Removes the state with the cloneId
+* RemoveAll(): removes all states 
+
+These functions automatically set changed and show as needed, and if they changed any state there's no need to return true from the trigger.
+
+A small example
+```lua
+    function(states, event, ...)
+        local currentEssence = UnitPower("player", Enum.PowerType.Essence)
+        local maxEssence = UnitPowerMax("player", Enum.PowerType.Essence)
+        for i = 1, 6 do
+            if i > maxEssence then
+                states:Remove(i) -- wipes states that are no longer needed
+            else
+                local value = currentEssence >= i and 1 or 0
+                local newState = {
+                    progressType = "static",
+                    value = value,
+                    total = 1
+                }
+                states:Update(i, newState)
+            end
+        end
+        -- no need to return true
+    end
+
+```
+
 ## Custom Variables ##
 
 A code block is available below the trigger function on a TSU trigger and this allows us to define State fields for use in the Conditions tab. It is also used to specify whether the trigger will be using any Overlays, enabling colour-pickers for the Overlays in the Display tab. 
