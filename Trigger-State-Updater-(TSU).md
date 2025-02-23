@@ -9,7 +9,7 @@
     - [Custom fields](#custom-fields)
 - [Example Trigger Function](#example-trigger-function)
     - [`return`, `show`, `changed`](#return-show-changed)
-    - [All States Helper methods](#all-states-helper.methods)
+    - [All States Helper methods](#all-states-helper-methods)
 - [Custom Variables](#custom-variables)
   - [Overlays](#overlays-1)
   - [Conditions](#conditions)
