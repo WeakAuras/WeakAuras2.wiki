@@ -413,6 +413,11 @@ for _, state in pairs(allstates) do
 end
 ```
 
+or using TSU helper function:
+```LUA
+allstates:RemoveAll()
+```
+
 **Q: If I use multiple TSU triggers in an Aura do they share an `allstates` table?**
 
 No. All TSU triggers have separate tables.     
