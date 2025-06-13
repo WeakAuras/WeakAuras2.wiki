@@ -188,7 +188,10 @@ The returned value from a TSU trigger does not affect the Activation state of th
 The allstates table passed into the trigger contains helper methods to update states:
 * Update(cloneId, newState): Creates or Updates the state with the cloneId to the values contained in newState
 * Remove(cloneId): Removes the state with the cloneId
-* RemoveAll(): removes all states 
+* RemoveAll(): Removes all states 
+* Replace(cloneId, newState): Replaces the current state with the given one. 
+  * This is important distinction from `Update` when you want to nil out values on the current state. Intuitively you might think to just use `Update` with a value set to nil but this will actually be ignored.
+* Get(cloneId[, stateKey]): This function returns the whole state table, if called without a specific `stateKey`, or the current value of the given stateKey for the specified clone. 
 
 These functions automatically set changed and show as needed, and if they changed any state there's no need to return true from the trigger.
 
