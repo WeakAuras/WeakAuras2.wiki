@@ -50,13 +50,16 @@ A few video tutorials have been made over the last few expansions. While they do
 
 So how do you make a new State/Clone? When you make a new trigger with the Trigger State Updater type, WeakAuras will send the `allstates` table into that function as the first arg (followed by the event name and the event's own args, as normal). You make a new State by adding a subTable to `allstates` containing some specific settings, then returning `true` from the function. 
 
-A good way to conceptualise TSU is to think of the `allstates` table as the way that you can communicate with the WA addon and tell it what clones you want it to make, change, or remove. And to think of a separation between "states" and "clones". The WA addon reads the table of "states" that you give it and creates "clones" based on them. But, for instance, you can't simply change a "state" you previously made to `nil` and expect the associated "clone" to be removed. You need to change the `state.show = false` and let WA remove the clone. WA will also then remove the state table for you at that point. (Also, see [below](#return-show-changed) for relevant info on the importance of using `changed`) 
+A good way to conceptualise TSU is to think of the `allstates` table as the way that you can communicate with the WA addon and tell it what clones you want it to make, change, or remove. And to think of a separation between "states" and "clones". The WA addon reads the table of "states" that you give it and creates "clones" based on them. 
+
+You can simply change a "state" you previously made to `nil` and expect the associated "clone" to be removed. In older releases, you needed to change the `state.show = false` and let WA remove the clone. WA will also then remove the state table for you at that point. Auras created in those versions do retain that behaviour. (Also, see [below](#return-show-changed) for relevant info on the importance of using `changed`) 
+
 
 ## States and Settings
 
 When creating your `state` subTable in `allstates` the following settings can be used:
 * `changed = boolean`: Informs WeakAuras that the states values have changed. Always set this to true for states that were changed.
-* `show = boolean`: Controls whether the display is visible. Note, that states that have show set to false are automatically removed.
+* `show = boolean|nil`: This used to controls whether the display is visible. Note, that you do not need to set this at all. The state can simply be removed from the `allstates` table. States that have show set to false are automatically removed. And for existing auras a compability mode is active where `state.show` must be set to `true/false`.
 * `name = string`: The name, returned by %n
 * `icon = number or string`: IconID or TexturePath, used in icons and progress bars
 * `texture = number or string`: IconID or TexturePath, used in textures
@@ -151,7 +154,6 @@ function(allstates, event, _, subEvent, _, _, sourceName, _, _, _, _, _, _, spel
             -- and this is the TSU bit! 
             -- We're making a new subTable in `allstates` using the sourceName as the table key.
             allstates[sourceName] = {
-                show = true,
                 changed = true,
                 progressType = "timed",
                 duration = duration,
@@ -181,7 +183,7 @@ end
 
 #### `return`, `show`, `changed`
 
-The returned value from a TSU trigger does not affect the Activation state of the trigger, the trigger will be activated as long as any of its states are set to `show = true`. So all the return value does is tell WeakAuras to check the states for updates (`changed = true`). As such, common mistakes are setting updates to the states' info but not returning true to tell WeakAuras to show that updated info, or making changes, returning true, but *not* setting `changed = true` on the states that need updating. 
+The returned value from a TSU trigger does not affect the Activation state of the trigger, the trigger will be activated as long as there are states. So all the return value does is tell WeakAuras to check the states for updates (`changed = true`). As such, common mistakes are setting updates to the states' info but not returning true to tell WeakAuras to show that updated info, or making changes, returning true, but *not* setting `changed = true` on the states that need updating. 
 
 #### All States Helper methods
 
@@ -193,7 +195,7 @@ The allstates table passed into the trigger contains helper methods to update st
   * This is important distinction from `Update` when you want to nil out values on the current state. Intuitively you might think to just use `Update` with a value set to nil but this will actually be ignored.
 * Get(cloneId[, stateKey]): This function returns the whole state table, if called without a specific `stateKey`, or the current value of the given stateKey for the specified clone. 
 
-These functions automatically set changed and show as needed, and if they changed any state there's no need to return true from the trigger.
+These functions automatically set changed as needed, and if they changed any state there's no need to return true from the trigger.
 
 A small example
 ```lua
@@ -348,7 +350,7 @@ All these approaches to settings can be mixed and matched as you need.
         display = "Spell Usable",
         type = "bool",
         test = function(state, needle)
-            return state and state.show and (IsUsableSpell(state.spellname) == (needle == 1))
+            return state and (IsUsableSpell(state.spellname) == (needle == 1))
         end,
         events = {
             "SPELL_UPDATE_USABLE",
@@ -408,15 +410,7 @@ The temptation might be to just use On Hide to undo anything you did, however On
 
 **Q: How do I clear out all current clones?**
 
-To remove existing states you **can't** simply clear the `allstates` table. You need to tell WA to update those states, even just to clear them. The snippet below achieves that: 
-```LUA
-for _, state in pairs(allstates) do
-    state.show = false;
-    state.changed = true;
-end
-```
-
-or using TSU helper function:
+To remove existing states you can* simply clear the `allstates` table. You need to tell WA to update those states, even just to clear them. The snippet below achieves that using TSU helper function:
 ```LUA
 allstates:RemoveAll()
 ```
