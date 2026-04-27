@@ -30,7 +30,6 @@ end
 ### Within `aura_env.state` and `aura_env.states`
 The values contained within the state depend on the type of trigger being used.
 Some potentially useful ones are:
-* `aura_env.state.show` - a simple and quite useful boolean for whether the trigger is active or not
 * `aura_env.state.stacks`
 * `aura_env.state.duration`
 * `aura_env.state.expirationTime`
